@@ -1,20 +1,44 @@
-/* Controles independientes para mostrar u ocultar la ficha y el chat. */
+/* Controles independientes de ficha y chat, junto al botón Abrir panel. */
 (() => {
   const style = document.createElement('style');
   style.textContent = `
-    #panelesFlotantes{position:fixed;right:16px;bottom:318px;z-index:50;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:min(94vw,420px)}
-    #panelesFlotantes button{background:rgba(8,19,33,.94);color:#eaf1ff;border:1px solid rgba(56,225,255,.55);border-radius:9px;padding:8px 11px;font:600 12px Arial,sans-serif;box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px)}
-    #panelesFlotantes button:hover{border-color:#f5b700;background:#132c43}
+    #panelesFlotantes{
+      position:fixed;
+      top:calc(8px + env(safe-area-inset-top,0px));
+      left:132px;
+      z-index:21;
+      display:flex;
+      flex-direction:row;
+      gap:7px;
+      flex-wrap:nowrap;
+      align-items:center;
+      max-width:calc(100vw - 145px);
+    }
+    #panelesFlotantes button{
+      white-space:nowrap;
+      background:#102638;
+      color:#fff;
+      border:1px solid #42829b;
+      border-radius:8px;
+      padding:7px 11px;
+      font:600 12px Arial,sans-serif;
+      cursor:pointer;
+      box-shadow:0 3px 12px #0006;
+    }
+    #panelesFlotantes button:hover{border-color:#f5b700}
     #panelesFlotantes button[aria-expanded="false"]{border-color:#f5b700;color:#ffd94d}
     #pro[hidden],#mp[hidden]{display:none!important}
-    @media(max-height:620px){#panelesFlotantes{bottom:258px}}
-    @media(max-width:640px){#panelesFlotantes{right:10px;bottom:258px;gap:5px}#panelesFlotantes button{padding:7px 9px;font-size:11px}}
+    @media(max-width:520px){
+      #panelesFlotantes{left:126px;gap:4px;max-width:calc(100vw - 132px)}
+      #panelesFlotantes button{padding:7px 6px;font-size:10px}
+      #panelToggle{padding:7px 9px;font-size:11px}
+    }
   `;
   document.head.append(style);
 
   const bar = document.createElement('nav');
   bar.id = 'panelesFlotantes';
-  bar.setAttribute('aria-label', 'Controles de paneles');
+  bar.setAttribute('aria-label', 'Controles de ficha y chat');
   bar.innerHTML = '<button type="button" id="toggleFicha" aria-controls="pro" aria-expanded="true">Ocultar ficha</button><button type="button" id="toggleChat" aria-controls="mp" aria-expanded="true">Ocultar chat</button>';
   document.body.append(bar);
 
@@ -27,8 +51,6 @@
       const visible = !panel.hidden;
       button.setAttribute('aria-expanded', String(visible));
       button.textContent = (visible ? 'Ocultar ' : 'Mostrar ') + label;
-      if (panelId === 'mp' && !visible) bar.style.bottom = '16px';
-      else if (panelId === 'mp') bar.style.bottom = '';
     });
   }
 
