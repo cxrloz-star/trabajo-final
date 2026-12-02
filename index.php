@@ -94,6 +94,7 @@ document.getElementById('panelToggle').onclick = function () {
 <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 <script src="js/multiplayer.js?v=8"></script>
 <script src="js/paneles-flotantes.js?v=1"></script>
+<script src="js/guia-inicio.js?v=1"></script>
 <script>window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),3500));</script>
 <script>if(window.THREE){populate();}else{document.getElementById('loader').innerHTML='<div class="l-title" style="color:#ff7a70">No se pudo cargar Three.js</div><div class="l-sub">Verifica que la carpeta vendor/ esté completa y recarga.</div>';}</script>
 <script src="js/09-rendimiento.js?v=16"></script>
