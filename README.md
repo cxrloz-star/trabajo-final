@@ -1,63 +1,85 @@
-﻿# PabellÃ³n modular SENATI â€“ Visor 3D y multijugador
+# Pabellón modular SENATI – Visor 3D y multijugador
 
-AplicaciÃ³n web del pabellÃ³n/campus SENATI con escena 3D en Three.js, autenticaciÃ³n PHP, base de datos MySQL y multijugador mediante Node.js + Socket.IO.
+Aplicación web interactiva que representa un pabellón educativo en 3D. Incluye recorrido en primera/tercera persona, interacción con elementos, autenticación de usuarios y chat/multijugador.
 
-## Requisitos
+## Guía rápida de usuario
+
+1. Ingresa a la dirección web que te comparta el administrador del proyecto.
+2. Si todavía no tienes una cuenta, selecciona **Crear cuenta / Registrarse**.
+3. Completa el formulario de registro (nombre de usuario, correo y contraseña).
+4. Cuando termine el registro, inicia sesión con tu nombre de usuario y contraseña.
+5. Al entrar al pabellón, utiliza el teclado y el mouse para recorrer el entorno.
+6. Para conversar con otros participantes, escribe tu mensaje en el cuadro del **Chat global** y pulsa **Enviar**.
+7. Usa los botones **Ocultar ficha** y **Ocultar chat** para esconder cada panel. Pulsa **Mostrar ficha** o **Mostrar chat** para volver a abrirlos.
+
+### Controles del recorrido 3D
+
+| Acción | Control |
+|---|---|
+| Avanzar, retroceder y desplazarse | W, A, S, D o flechas |
+| Correr | Shift |
+| Saltar | Espacio |
+| Agacharse | C |
+| Interactuar | E |
+| Cambiar cámara | V |
+| Mirar alrededor | Mover el mouse |
+
+## Cómo registrarte
+
+1. En la pantalla de acceso, pulsa **Crear cuenta** o **Registrarse**.
+2. Escribe un nombre de usuario de 3 a 32 caracteres. Se admiten letras, números, guion bajo, punto y guion.
+3. Ingresa un correo electrónico válido.
+4. Crea una contraseña de al menos 8 caracteres.
+5. Pulsa **Registrar**.
+6. Si el registro fue correcto, volverás a la pantalla de inicio de sesión. Ingresa tu nombre de usuario y contraseña para entrar.
+
+**Importante:** el nombre de usuario y el correo no pueden estar registrados previamente. No compartas tu contraseña con otras personas.
+
+## Autores y créditos
+
+- **Autor / responsable del repositorio:** `@cxrloz-star`.
+- **Colaboradores:** pendientes de confirmar e incorporar sus nombres.
+- **Proyecto académico:** Pabellón modular SENATI.
+- **Tecnologías utilizadas:** PHP, JavaScript, Three.js, MySQL, Node.js y Socket.IO.
+
+Si el proyecto fue desarrollado por un equipo, añade aquí los nombres completos de todos los integrantes y, si corresponde, su sección o especialidad. No se han inventado nombres de colaboradores.
+
+## Instalación para ejecutar el proyecto (desarrollo local)
+
+### Requisitos
 
 - Windows 10/11.
-- Laragon con Apache y MySQL (PHP 8+ y extensiÃ³n PDO MySQL).
+- Laragon con Apache y MySQL.
+- PHP 8 o superior y extensión PDO MySQL.
 - Node.js LTS y npm.
-- Git.
 
-## InstalaciÃ³n en Laragon
+### Pasos
 
-1. Clona el repositorio dentro de `C:\laragon\www` o copia esta carpeta a esa ubicaciÃ³n.
-2. Inicia Apache y MySQL desde Laragon.
-3. Abre phpMyAdmin y ejecuta/importa el archivo `database.sql`. Se crea la base `senati_multijugador`.
-4. Si tus datos MySQL no son los predeterminados, configura `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` en el entorno, o revisa `auth/config.php`.
+1. Clona el repositorio dentro de `C:\laragon\www\`:
+   ```bash
+   git clone https://github.com/cxrloz-star/trabajo-final.git
+   ```
+2. Abre Laragon e inicia **Apache** y **MySQL**.
+3. En phpMyAdmin, importa el archivo `database.sql`. Este crea la base de datos `senati_multijugador`.
+4. Si tus credenciales MySQL son distintas a las predeterminadas, configura los valores correspondientes en `auth/config.php` o en las variables de entorno indicadas por el proyecto.
 5. Abre una terminal en la carpeta del proyecto y ejecuta:
-
    ```bash
    npm install
    npm start
    ```
+6. Mantén la terminal de Node.js abierta para que funcione el servicio de chat/multijugador (puerto 3001 por defecto).
+7. Abre en el navegador: `http://localhost/trabajo-final/`.
 
-6. MantÃ©n la terminal de Node abierta. El servidor multijugador usa el puerto 3001 por defecto.
-7. Abre `http://localhost/trabajo-final/` en el navegador.
+No abras `index.php` con doble clic: PHP debe ejecutarse mediante Apache.
 
-## Uso diario
+## Solución rápida de problemas
 
-- Enciende Apache y MySQL en Laragon.
-- Ejecuta `npm start` desde la carpeta del proyecto.
-- Abre `http://localhost/trabajo-final/`.
+- **No carga la página:** verifica que Apache esté iniciado y que el proyecto esté dentro de `C:\laragon\www\`.
+- **Error de base de datos:** confirma que MySQL esté activo y que importaste `database.sql`.
+- **No permite registrarte:** comprueba que el nombre de usuario y correo no estén usados y que la contraseña tenga al menos 8 caracteres.
+- **No funciona el chat:** verifica que ejecutaste `npm install` y que `npm start` siga activo.
+- **No aparece el entorno 3D:** usa un navegador actualizado y comprueba que WebGL esté habilitado.
 
-No abras `index.php` con doble clic: PHP debe ejecutarse a travÃ©s de Apache.
+## Seguridad
 
-## Base de datos y cuentas
-
-El script `database.sql` crea las tablas requeridas. El registro e inicio de sesiÃ³n estÃ¡n en `auth/`. La primera ejecuciÃ³n puede crear `auth/secret.local.php` para compartir el secreto entre PHP y Node.
-
-**No publiques `auth/secret.local.php`, `.env`, contraseÃ±as ni tokens.** Estos archivos estÃ¡n excluidos por `.gitignore`.
-
-## Controles
-
-- Movimiento: W, A, S, D o flechas.
-- Correr: Shift.
-- Saltar: Espacio.
-- Agacharse: C.
-- Interactuar: E.
-- Cambiar cÃ¡mara: V.
-- Mouse: mirar alrededor.
-
-Consulta `MULTIPLAYER.md` para mÃ¡s informaciÃ³n del sistema multijugador.
-
-## SoluciÃ³n de problemas
-
-- **Error de MySQL:** comprueba que MySQL estÃ© encendido, que importaste `database.sql` y que las credenciales sean correctas.
-- **Error de inicio de sesiÃ³n:** abre el proyecto mediante `http://localhost/...`, no como archivo local; verifica PDO MySQL y las tablas.
-- **Chat/multijugador desconectado:** mantÃ©n `npm start` ejecutÃ¡ndose y revisa que el puerto 3001 estÃ© libre.
-- **Pantalla 3D negra:** habilita WebGL, actualiza el navegador/controlador grÃ¡fico y prueba bajar la calidad desde el panel.
-
-## Despliegue
-
-La configuraciÃ³n estÃ¡ pensada para desarrollo local. Para producciÃ³n utiliza HTTPS, configura los orÃ­genes permitidos y define un secreto `MULTIPLAYER_SECRET` seguro en PHP y Node. No reutilices credenciales de desarrollo.
+No subas ni compartas `auth/secret.local.php`, archivos `.env`, contraseñas ni tokens. Para publicar el sistema en Internet se requiere HTTPS y una configuración segura de servidor, base de datos y secretos.
